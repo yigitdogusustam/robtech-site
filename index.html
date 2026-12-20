@@ -1,0 +1,1104 @@
+<!DOCTYPE html><html lang="tr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROBTECH — Geleceği Evinize Taşıyın</title>
+  
+  
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    dialog::backdrop {
+      background-color: rgba(2, 8, 23, 0.86);
+    }
+  </style>
+<script src="config.js"></script>
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+<script src="i18n.js" defer></script>
+<script src="extras.js" defer></script>
+<script src="calc.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Üst Menü / Header -->
+    <header class="relative z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-24 flex items-center justify-between gap-gutter-lg">
+        <!-- Sol Köşe: Değiştirilmemiş ROBTECH Logosu -->
+        <a href="#hero" class="inline-flex items-center shrink-0 transition duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <img src="images/logo.png" alt="ROBTECH Geleceği Evinize Taşıyın Logosu" class="h-auto w-56 md:w-72 object-contain">
+        </a>
+
+        <!-- Masaüstü Menü -->
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#hero" class="font-label text-label-lg text-secondary hover:text-primary transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Tanıtım</span>
+          </a>
+          <a href="#urunler" class="font-label text-label-lg text-secondary hover:text-primary transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Ürünler</span>
+          </a>
+          
+          <a href="takip.html" class="font-label text-label-lg text-secondary hover:text-primary transition duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Sipariş Takip</span>
+          </a>
+          <button id="open-cart-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-secondary hover:border-primary hover:text-primary font-label text-label-lg transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg">Sepetim</span>
+            <span id="header-cart-badge" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0</span>
+          </button>
+          <a href="#siparis-talebi" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg transition duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Sipariş Talebi</span>
+          </a>
+        </nav>
+
+        <!-- Mobil Menü Düğmesi -->
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menüyü aç veya kapat" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-secondary hover:border-primary hover:text-primary transition duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobil Açılır Menü -->
+      <nav id="mobile-menu" aria-label="Mobil menü" hidden class="md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <a href="#hero" class="mobile-nav-link font-label text-label-lg text-secondary hover:text-primary py-1">
+            <span data-design-text-token="label-lg">Tanıtım</span>
+          </a>
+          <a href="#urunler" class="mobile-nav-link font-label text-label-lg text-secondary hover:text-primary py-1">
+            <span data-design-text-token="label-lg">Ürünler</span>
+          </a>
+          
+          <a href="takip.html" class="mobile-nav-link font-label text-label-lg text-secondary hover:text-primary py-1">
+            <span data-design-text-token="label-lg">Sipariş Takip</span>
+          </a>
+          <button id="mobile-open-cart-btn" type="button" class="mobile-nav-link inline-flex items-center justify-between font-label text-label-lg text-secondary hover:text-primary py-1 text-left">
+            <span data-design-text-token="label-lg">Sepetim</span>
+            <span id="mobile-cart-badge" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0</span>
+          </button>
+          <a href="#siparis-talebi" class="mobile-nav-link font-label text-label-lg text-primary py-1">
+            <span data-design-text-token="label-lg">Sipariş Talebi</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Büyük Tanıtım Görseli / Hero Bölümü -->
+      <section id="hero" class="py-12 md:py-20">
+        <div class="max-w-7xl mx-auto px-gutter-lg">
+          <div class="relative rounded-xl overflow-hidden bg-surface-container border border-outline-variant">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <!-- Sol Metin Alanı -->
+              <div class="lg:col-span-6 p-8 md:p-12 lg:p-16 flex flex-col justify-center gap-gutter-lg z-10">
+                <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-surface-container-high border border-outline-variant">
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">precision_manufacturing</span>
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">YENİ NESİL EV ROBOTU SERİSİ</span>
+                </div>
+
+                <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                  Geleceği Evinize Taşıyın
+                </h1>
+
+                <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                  ROBTECH akıllı ev robotları; mutfaktan bahçeye, temizlikten günlük desteğe kadar her adımda sessiz, güvenli ve kusursuz bir yaşam alanı sunar.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+                  <a href="#urunler" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg transition duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span data-design-text-token="label-lg">Robotları Keşfet</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+                  </a>
+
+                  <a href="#siparis-talebi" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span data-design-text-token="label-lg">Sipariş Talebi</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Sağ Büyük Tanıtım Görseli -->
+              <div class="lg:col-span-6 relative h-72 sm:h-96 lg:h-auto lg:min-h-[500px] bg-surface-container-low overflow-hidden">
+                <div id="hero-track" style="display:flex;height:100%;position:absolute;inset:0;transition:transform .8s ease"><img src="images/1-rob-dost.jpg" alt="ROB-Dost" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/2-rob-sef.jpg" alt="ROB-Şef" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/3-rob-supur.jpg" alt="ROB-Süpür" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/4-rob-bahce.jpg" alt="ROB-Bahçe" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/5-rob-cam.jpg" alt="ROB-Cam" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/6-rob-utu.jpg" alt="ROB-Ütü" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/7-rob-pati.jpg" alt="ROB-Pati" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/8-rob-destek.jpg" alt="ROB-Destek" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/9-rob-kahve.jpg" alt="ROB-Kahve" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/10-rob-nobet.jpg" alt="ROB-Nöbet" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/11-rob-hava.jpg" alt="ROB-Hava" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"><img src="images/12-rob-camasir.jpg" alt="ROB-Çamaşır" style="flex:0 0 100%;width:100%;height:100%;object-fit:cover"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ürünler Bölümü (8 Kart) -->
+      <section id="urunler" class="py-16 md:py-section border-t border-outline-variant/50">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">12 ÖZEL MODEL</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Yaşam Alanınıza Özel ROBTECH Serisi
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Detaylı incelemek ve yakınlaştırmak için dilediğiniz ürün fotoğrafına tıklayın.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- 1. ROB-Dost -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Dost" data-img="images/1-rob-dost.jpg" aria-label="ROB-Dost fotoğrafını büyüt">
+                <img src="images/1-rob-dost.jpg" alt="ROB-Dost akıllı ev robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Dost</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">90.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Çay servisi yapar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Sesli komut anlar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Hatırlatma yapar</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. ROB-Şef -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Şef" data-img="images/2-rob-sef.jpg" aria-label="ROB-Şef fotoğrafını büyüt">
+                <img src="images/2-rob-sef.jpg" alt="ROB-Şef mutfak robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Şef</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">72.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Sebze doğrar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Tarif önerir</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Pişirme süresini takip eder</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. ROB-Süpür -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Süpür" data-img="images/3-rob-supur.jpg" aria-label="ROB-Süpür fotoğrafını büyüt">
+                <img src="images/3-rob-supur.jpg" alt="ROB-Süpür akıllı süpürge robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Süpür</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">18.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Kayıp eşya bulur</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Evcil hayvan modu</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Haznesini boşaltır</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. ROB-Bahçe -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Bahçe" data-img="images/4-rob-bahce.jpg" aria-label="ROB-Bahçe fotoğrafını büyüt">
+                <img src="images/4-rob-bahce.jpg" alt="ROB-Bahçe çim biçme robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Bahçe</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">36.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Çim biçer</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Engel algılar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Yağmurda şarja döner</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. ROB-Cam -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Cam" data-img="images/5-rob-cam.jpg" aria-label="ROB-Cam fotoğrafını büyüt">
+                <img src="images/5-rob-cam.jpg" alt="ROB-Cam cam silme robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Cam</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">9.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Cam siler</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Güvenlik halatlıdır</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Telefondan kontrol edilir</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. ROB-Ütü -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Ütü" data-img="images/6-rob-utu.jpg" aria-label="ROB-Ütü fotoğrafını büyüt">
+                <img src="images/6-rob-utu.jpg" alt="ROB-Ütü ütü ve katlama robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Ütü</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">54.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Gömlek ütüler</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Kıyafet katlar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Kumaş türünü tanır</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. ROB-Pati -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Pati" data-img="images/7-rob-pati.jpg" aria-label="ROB-Pati fotoğrafını büyüt">
+                <img src="images/7-rob-pati.jpg" alt="ROB-Pati evcil hayvan bakım robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Pati</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">27.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Mama verir</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Oyun oynar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Evcil hayvanı kameradan gösterir</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8. ROB-Destek -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Destek" data-img="images/8-rob-destek.jpg" aria-label="ROB-Destek fotoğrafını büyüt">
+                <img src="images/8-rob-destek.jpg" alt="ROB-Destek yaşam destek robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Destek</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">108.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">İlaç hatırlatır</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Su getirir</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Acil durumda yakınlarını arar</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. ROB-Kahve -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Kahve" data-img="images/9-rob-kahve.jpg" aria-label="ROB-Kahve fotoğrafını büyüt">
+                <img src="images/9-rob-kahve.jpg" alt="ROB-Kahve akıllı kahve robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Kahve</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">45.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Türk kahvesi ve espresso hazırlar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Fincan boyutunu algılar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Otomatik temizlik yapar</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10. ROB-Nöbet -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Nöbet" data-img="images/10-rob-nobet.jpg" aria-label="ROB-Nöbet fotoğrafını büyüt">
+                <img src="images/10-rob-nobet.jpg" alt="ROB-Nöbet akıllı güvenlik robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Nöbet</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">63.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Gece devriyesi yapar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Hareket ve duman algılar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Telefona anlık görüntü iletir</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 11. ROB-Hava -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Hava" data-img="images/11-rob-hava.jpg" aria-label="ROB-Hava fotoğrafını büyüt">
+                <img src="images/11-rob-hava.jpg" alt="ROB-Hava akıllı hava temizleme robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Hava</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">27.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Havayı ve nemi dengeler</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Toz ve polen filtreler</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Gece sessiz moda geçer</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 12. ROB-Çamaşır -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col h-full rounded-lg bg-surface-container border border-outline-variant overflow-hidden transition duration-state-change ease-state-change hover:border-primary hover:-translate-y-1">
+              <button type="button" class="product-image-trigger relative aspect-[4/3] w-full bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-title="ROB-Çamaşır" data-img="images/12-rob-camasir.jpg" aria-label="ROB-Çamaşır fotoğrafını büyüt">
+                <img src="images/12-rob-camasir.jpg" alt="ROB-Çamaşır akıllı çamaşır düzenleme robotu" class="w-full h-full object-contain transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                <span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/85 border border-outline-variant text-secondary group-hover:border-primary group-hover:text-primary transition duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+                </span>
+              </button>
+              <div class="p-6 flex flex-col gap-4 flex-1">
+                <header class="flex items-baseline justify-between gap-2 border-b border-outline-variant/60 pb-3">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Çamaşır</h3>
+                  <span class="font-headline text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">81.000 TL</span>
+                </header>
+                <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Çamaşırları renge göre ayırır</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Kurutma sonrası toplar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Dolap düzenine göre taşır</span>
+                  </li>
+                </ul>
+                <div class="mt-auto pt-3 border-t border-outline-variant/60">
+                  <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Sepete Ekle</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Müşteri Yorumları Bölümü -->
+      
+
+      <!-- Sipariş Talebi Formu Bölümü -->
+      <section id="sss" class="rt-section rt-faq">
+        <h2>Sık Sorulan Sorular</h2>
+        <p class="rt-sub">Sipariş, ödeme ve kurulum hakkında merak edilenler.</p>
+        <details><summary>Sipariş talebini nasıl oluştururum?</summary><p>Ürün kartından "Sepete Ekle" düğmesine basabilir ya da aşağıdaki Sipariş Talebi formunu doldurabilirsiniz. Talebiniz kaydedilir.</p></details>
+        <details><summary>Hangi ödeme yöntemlerini seçebilirim?</summary><p>Kredi kartı veya EFT/Havale seçebilirsiniz. EFT/Havale yalnızca peşin ödemeyle kullanılır. Sitede kart numarası istenmez.</p></details>
+        <details><summary>Taksit seçeneği var mı?</summary><p>Kredi kartıyla 3, 6 veya 9 taksit seçilebilir. Vade farkı, toplam tutar ve aylık taksit tutarı TL olarak sipariş özetinde gösterilir.</p></details>
+        <details><summary>Teslimat ve kurulum nasıl yapılıyor?</summary><p>Sipariş adımında "Ücretsiz Uzman Kurulumu" ya da "Kutu Teslimat" seçeneklerinden birini seçersiniz.</p></details>
+        <details><summary>Garanti süresi nedir?</summary><p>Ürünlerde 2 yıl ROBTECH yerinde garanti sunulur.</p></details>
+        <details><summary>Siparişimi nasıl takip ederim?</summary><p>Üst menüdeki "Sipariş Takip" sayfasında sipariş numaranızla sorgulama ekranı bulunur. Bu ekran örnek amaçlıdır.</p></details>
+        <details><summary>Bu sitede gerçek ödeme alınıyor mu?</summary><p>Hayır. Bu site bir proje çalışmasıdır; fiyatlar örnektir ve ödeme alınmaz.</p></details>
+      </section>
+
+      <section id="siparis-talebi" class="py-16 md:py-section border-t border-outline-variant/50 bg-surface-container-low">
+        <div class="max-w-3xl mx-auto px-gutter-lg">
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-8 md:p-12 flex flex-col gap-8">
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">ÖN SİPARİŞ</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Sipariş Talebi
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Seçtiğiniz ROBTECH modeli ve ödeme tercihinizle sipariş talebinizi oluşturun.
+              </p>
+            </div>
+
+            <form id="order-form" class="flex flex-col gap-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Ad Soyad</span>
+                  <input type="text" name="adSoyad" required placeholder="Adınız ve soyadınız" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-state-change ease-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">E-posta</span>
+                  <input type="email" name="eposta" required inputmode="email" placeholder="ornek@robtech.com.tr" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-state-change ease-state-change">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-2">
+                <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Ürün</span>
+                <select id="order-product" name="urun" required class="w-full rounded-md bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-state-change ease-state-change">
+                  <option value="ROB-Dost" data-price="90000">ROB-Dost — 90.000 TL</option>
+                  <option value="ROB-Şef" data-price="72000">ROB-Şef — 72.000 TL</option>
+                  <option value="ROB-Süpür" data-price="18000">ROB-Süpür — 18.000 TL</option>
+                  <option value="ROB-Bahçe" data-price="36000">ROB-Bahçe — 36.000 TL</option>
+                  <option value="ROB-Cam" data-price="9000">ROB-Cam — 9.000 TL</option>
+                  <option value="ROB-Ütü" data-price="54000">ROB-Ütü — 54.000 TL</option>
+                  <option value="ROB-Pati" data-price="27000">ROB-Pati — 27.000 TL</option>
+                  <option value="ROB-Destek" data-price="108000">ROB-Destek — 108.000 TL</option>
+                  <option value="ROB-Kahve" data-price="45000">ROB-Kahve — 45.000 TL</option>
+                  <option value="ROB-Nöbet" data-price="63000">ROB-Nöbet — 63.000 TL</option>
+                  <option value="ROB-Hava" data-price="27000">ROB-Hava — 27.000 TL</option>
+                  <option value="ROB-Çamaşır" data-price="81000">ROB-Çamaşır — 81.000 TL</option>
+                </select>
+              </label>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Ödeme yöntemi</span>
+                  <select id="payment-method" name="odemeYontemi" required class="w-full rounded-md bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-state-change ease-state-change">
+                    <option value="EFT/Havale">EFT/Havale</option>
+                    <option value="Kredi Kartı">Kredi Kartı</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Ödeme şekli</span>
+                  <select id="payment-plan" name="odemeSekli" required class="w-full rounded-md bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-state-change ease-state-change">
+                    <option value="Peşin">Peşin</option>
+                    <option id="installment-option" value="Taksitli" disabled>Taksitli</option>
+                  </select>
+                </label>
+              </div>
+
+              <div id="installment-wrapper" hidden class="flex flex-col gap-2">
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Taksit sayısı</span>
+                  <select id="installment-count" name="taksitSayisi" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-state-change ease-state-change">
+                    <option value="3">3 Taksit</option>
+                    <option value="6">6 Taksit</option>
+                    <option value="9">9 Taksit</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- Ödeme Özeti -->
+              <div class="rounded-lg bg-surface-container-high border border-outline-variant p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Peşin Fiyat</span>
+                  <span id="summary-cash-price" class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">90.000 TL</span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Vade Farkı</span>
+                  <span id="summary-fee" class="font-headline text-title-md text-secondary tabular-nums" data-design-text-token="title-md">0 TL</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 border-t border-outline-variant pt-3">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Toplam Tutar</span>
+                  <span id="summary-total" class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">90.000 TL</span>
+                </div>
+                <div id="summary-monthly-row" hidden class="flex items-center justify-between gap-4 border-t border-outline-variant/60 pt-3">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Aylık Taksit</span>
+                  <span id="monthly-amount" class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">31.500 TL</span>
+                </div>
+              </div>
+
+              <label class="flex flex-col gap-2">
+                <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Mesaj</span>
+                <textarea name="mesaj" rows="4" required placeholder="Sipariş talebiniz veya notunuz..." class="w-full rounded-md bg-surface-container-low border border-outline-variant px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition duration-state-change ease-state-change"></textarea>
+              </label>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg transition duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                  <span data-design-text-token="label-lg">Gönder</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                </button>
+
+                <p id="form-feedback" hidden role="status" class="font-body text-body-md text-primary" data-design-text-token="body-md">
+                  Sipariş talebiniz alındı. Ekibimiz en kısa sürede dönüş yapacaktır.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt Bilgi / Footer -->
+    <footer class="border-t border-outline-variant bg-surface py-8">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-on-surface-variant">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">ROBTECH — GELECEĞİ EVİNİZE TAŞIYIN</span>
+          <a href="mailto:robtechsirketi@gmail.com" class="font-body text-body-md text-secondary hover:text-primary transition duration-state-change ease-state-change" data-design-text-token="body-md">İletişim: robtechsirketi@gmail.com</a>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant text-center border-t border-outline-variant/40 pt-4" data-design-text-token="body-md">
+          Fiyatlar örnektir, proje çalışmasıdır, ödeme alınmaz
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Büyük Pencere (Lightbox Modal) -->
+  <dialog id="product-lightbox" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="lightbox-title" class="rounded-xl bg-surface-container border border-outline-variant text-on-surface p-0 max-w-4xl w-[calc(100%-2rem)] overflow-hidden">
+    <header class="flex items-center justify-between gap-4 px-6 py-4 border-b border-outline-variant bg-surface-container">
+      <div class="flex items-center gap-3">
+        <h2 id="lightbox-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">ROB-Dost</h2>
+        <span id="lightbox-zoom-label" class="font-label text-label-sm text-primary px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant" data-design-text-token="label-sm">1.00x</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="modal-zoom-in" type="button" aria-label="Yakınlaştır" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-headline text-title-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">+</button>
+        <button id="modal-zoom-out" type="button" aria-label="Uzaklaştır" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-headline text-title-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">−</button>
+        <button id="modal-close" type="button" aria-label="Kapat" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-headline text-title-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">×</button>
+      </div>
+    </header>
+
+    <div class="p-4 sm:p-8 bg-surface-container-low flex items-center justify-center overflow-auto max-h-[768px]" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+      <img id="lightbox-image" src alt class="max-h-[665px] w-auto rounded-lg object-contain transition-transform duration-surface-enter ease-surface-enter origin-center" data-stitch-vh="max-h-[665px]===max-h-[65vh]">
+    </div>
+  </dialog>
+
+  <!-- Sepetim Penceresi -->
+  <dialog id="cart-drawer" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="cart-drawer-title" class="rounded-xl bg-surface-container border border-outline-variant text-on-surface p-0 max-w-2xl w-[calc(100%-2rem)] overflow-hidden">
+    <header class="flex items-center justify-between gap-4 px-6 py-4 border-b border-outline-variant bg-surface-container">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">shopping_cart</span>
+        <h2 id="cart-drawer-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sepetim</h2>
+        <span id="cart-drawer-count" class="font-label text-label-sm text-primary px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant tabular-nums" data-design-text-token="label-sm">0 Ürün</span>
+      </div>
+
+      <button id="cart-close-btn" type="button" aria-label="Sepeti kapat" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-headline text-title-lg transition duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">×</button>
+    </header>
+
+    <div class="p-6 bg-surface-container-low flex flex-col gap-5 max-h-[614px] overflow-y-auto" data-stitch-vh="max-h-[614px]===max-h-[60vh]">
+      <div id="cart-empty-state" class="py-10 flex flex-col items-center justify-center gap-3 text-center">
+        <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">shopping_cart</span>
+        <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Sepetiniz şu an boş</p>
+        <p class="font-body text-body-md text-on-surface-variant max-w-sm" data-design-text-token="body-md">
+          Beğendiğiniz ROBTECH modelinin altındaki &#34;Sepete Ekle&#34; düğmesine tıklayarak sepetinizi oluşturabilirsiniz.
+        </p>
+      </div>
+
+      <div id="cart-drawer-items" hidden class="flex flex-col gap-3"></div>
+    </div>
+
+    <footer id="cart-drawer-footer" hidden class="px-6 py-4 border-t border-outline-variant bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">TOPLAM TUTAR</span>
+        <span id="cart-drawer-total" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">0 TL</span>
+      </div>
+
+      <a href="sepet.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg transition duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-lg">Ödeme Adımlarına Geç</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const dialog = document.getElementById('product-lightbox');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxImage = document.getElementById('lightbox-image');
+      const zoomLabel = document.getElementById('lightbox-zoom-label');
+      const zoomInBtn = document.getElementById('modal-zoom-in');
+      const zoomOutBtn = document.getElementById('modal-zoom-out');
+      const closeBtn = document.getElementById('modal-close');
+      const triggers = document.querySelectorAll('.product-image-trigger');
+
+      let currentScale = 1;
+      const MIN_SCALE = 0.5;
+      const MAX_SCALE = 2.5;
+      const STEP = 0.25;
+
+      function applyScale() {
+        lightboxImage.style.transform = 'scale(' + currentScale + ')';
+        zoomLabel.textContent = currentScale.toFixed(2) + 'x';
+      }
+
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const title = btn.getAttribute('data-title') || '';
+          const imgSrc = btn.getAttribute('data-img') || '';
+          lightboxTitle.textContent = title;
+          lightboxImage.src = imgSrc;
+          lightboxImage.alt = title + ' büyük görseli';
+          currentScale = 1;
+          applyScale();
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute('open', '');
+          }
+        });
+      });
+
+      zoomInBtn.addEventListener('click', function () {
+        currentScale = Math.min(MAX_SCALE, currentScale + STEP);
+        applyScale();
+      });
+
+      zoomOutBtn.addEventListener('click', function () {
+        currentScale = Math.max(MIN_SCALE, currentScale - STEP);
+        applyScale();
+      });
+
+      closeBtn.addEventListener('click', function () {
+        dialog.close();
+      });
+
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) {
+          dialog.close();
+        }
+      });
+
+      const orderForm = document.getElementById('order-form');
+      const feedback = document.getElementById('form-feedback');
+      const orderProduct = document.getElementById('order-product');
+      const paymentMethod = document.getElementById('payment-method');
+      const paymentPlan = document.getElementById('payment-plan');
+      const installmentOption = document.getElementById('installment-option');
+      const installmentWrapper = document.getElementById('installment-wrapper');
+      const installmentCount = document.getElementById('installment-count');
+      const summaryCashPrice = document.getElementById('summary-cash-price');
+      const summaryFee = document.getElementById('summary-fee');
+      const summaryTotal = document.getElementById('summary-total');
+      const summaryMonthlyRow = document.getElementById('summary-monthly-row');
+      const monthlyAmount = document.getElementById('monthly-amount');
+
+      function formatTL(amount) {
+        return Math.round(amount).toLocaleString('tr-TR') + ' TL';
+      }
+
+      function updatePaymentUI() {
+        if (!paymentMethod || !paymentPlan || !installmentOption || !installmentWrapper || !orderProduct || !installmentCount || !summaryCashPrice || !summaryFee || !summaryTotal || !summaryMonthlyRow || !monthlyAmount) {
+          return;
+        }
+        const isEft = paymentMethod.value === 'EFT/Havale';
+        if (isEft) {
+          installmentOption.disabled = true;
+          paymentPlan.value = 'Peşin';
+          paymentPlan.disabled = true;
+        } else {
+          installmentOption.disabled = false;
+          paymentPlan.disabled = false;
+        }
+
+        const selectedOpt = orderProduct.options[orderProduct.selectedIndex];
+        const cashPrice = Number(selectedOpt ? selectedOpt.getAttribute('data-price') : 0);
+        const isInstallment = paymentPlan.value === 'Taksitli' && !isEft;
+
+        summaryCashPrice.textContent = formatTL(cashPrice);
+
+        if (isInstallment) {
+          installmentWrapper.removeAttribute('hidden');
+          summaryMonthlyRow.removeAttribute('hidden');
+          const months = Number(installmentCount.value || 3);
+          const factor = months === 3 ? 1.05 : (months === 6 ? 1.10 : 1.15);
+          const total = Math.round(cashPrice * factor);
+          const fee = total - cashPrice;
+          const perMonth = Math.round(total / months);
+
+          summaryFee.textContent = formatTL(fee);
+          summaryTotal.textContent = formatTL(total);
+          monthlyAmount.textContent = formatTL(perMonth);
+        } else {
+          installmentWrapper.setAttribute('hidden', '');
+          summaryMonthlyRow.setAttribute('hidden', '');
+          summaryFee.textContent = formatTL(0);
+          summaryTotal.textContent = formatTL(cashPrice);
+        }
+      }
+
+      if (paymentMethod && paymentPlan && orderProduct && installmentCount) {
+        paymentMethod.addEventListener('change', updatePaymentUI);
+        paymentPlan.addEventListener('change', updatePaymentUI);
+        orderProduct.addEventListener('change', updatePaymentUI);
+        installmentCount.addEventListener('change', updatePaymentUI);
+        updatePaymentUI();
+      }
+
+      if (orderForm && feedback) {
+        const okText = feedback.innerHTML;
+        orderForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const inputs = orderForm.querySelectorAll('input, textarea');
+          const opt = orderProduct.options[orderProduct.selectedIndex];
+          const taksitli = paymentPlan.value === 'Taksitli';
+          const ok = await robtechKaydet({
+            ad_soyad: orderForm.querySelector('input[type="text"]').value.trim(),
+            eposta: orderForm.querySelector('input[type="email"]').value.trim(),
+            urun: opt.textContent.trim(),
+            mesaj: (orderForm.querySelector('textarea').value || '').trim() || '-',
+            odeme_yontemi: paymentMethod.value,
+            odeme_sekli: paymentPlan.value,
+            taksit: taksitli ? Number(installmentCount.value) : null
+          });
+          feedback.innerHTML = ok ? okText : 'Talep kaydedilemedi. Lütfen tekrar deneyin.';
+          feedback.removeAttribute('hidden');
+          if (ok) { orderForm.reset(); updatePaymentUI(); }
+        });
+      }
+
+      // Sepetim Yönetimi
+      const cartDrawer = document.getElementById('cart-drawer');
+      const openCartBtn = document.getElementById('open-cart-btn');
+      const mobileOpenCartBtn = document.getElementById('mobile-open-cart-btn');
+      const cartCloseBtn = document.getElementById('cart-close-btn');
+      const headerCartBadge = document.getElementById('header-cart-badge');
+      const mobileCartBadge = document.getElementById('mobile-cart-badge');
+      const cartDrawerCount = document.getElementById('cart-drawer-count');
+      const cartEmptyState = document.getElementById('cart-empty-state');
+      const cartDrawerItems = document.getElementById('cart-drawer-items');
+      const cartDrawerFooter = document.getElementById('cart-drawer-footer');
+      const cartDrawerTotal = document.getElementById('cart-drawer-total');
+
+      const cartState = JSON.parse(localStorage.getItem('robtechCart') || '[]');
+
+      function renderCart() {
+        localStorage.setItem('robtechCart', JSON.stringify(cartState));
+        const totalQty = cartState.reduce(function (sum, item) { return sum + item.qty; }, 0);
+        const totalPrice = cartState.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+
+        if (headerCartBadge) headerCartBadge.textContent = String(totalQty);
+        if (mobileCartBadge) mobileCartBadge.textContent = String(totalQty);
+        if (cartDrawerCount) cartDrawerCount.textContent = totalQty + ' Ürün';
+        if (cartDrawerTotal) cartDrawerTotal.textContent = formatTL(totalPrice);
+
+        if (!cartEmptyState || !cartDrawerItems || !cartDrawerFooter) return;
+
+        if (cartState.length === 0) {
+          cartEmptyState.removeAttribute('hidden');
+          cartDrawerItems.setAttribute('hidden', '');
+          cartDrawerFooter.setAttribute('hidden', '');
+          cartDrawerItems.innerHTML = '';
+          return;
+        }
+
+        cartEmptyState.setAttribute('hidden', '');
+        cartDrawerItems.removeAttribute('hidden');
+        cartDrawerFooter.removeAttribute('hidden');
+
+        cartDrawerItems.innerHTML = cartState.map(function (item, index) {
+          return '<div class="flex items-center gap-4 p-3 rounded-lg bg-surface-container border border-outline-variant">' +
+            '<div class="w-16 aspect-[4/3] rounded-md bg-surface-container-low p-1 flex items-center justify-center shrink-0">' +
+              '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-contain">' +
+            '</div>' +
+            '<div class="flex flex-col flex-1 min-w-0">' +
+              '<span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">' + item.name + '</span>' +
+              '<span class="font-body text-body-md text-primary tabular-nums" data-design-text-token="body-md">' + formatTL(item.price * item.qty) + '</span>' +
+            '</div>' +
+            '<div class="inline-flex items-center gap-1.5">' +
+              '<button type="button" data-cart-dec="' + index + '" aria-label="Adedi azalt" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-secondary hover:border-primary hover:text-primary">−</button>' +
+              '<span class="font-label text-label-lg text-on-surface px-1.5 tabular-nums" data-design-text-token="label-lg">' + item.qty + '</span>' +
+              '<button type="button" data-cart-inc="' + index + '" aria-label="Adedi artır" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-secondary hover:border-primary hover:text-primary">+</button>' +
+              '<button type="button" data-cart-del="' + index + '" aria-label="Ürünü kaldır" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:text-error ml-1">×</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function openCart() {
+        if (!cartDrawer) return;
+        if (typeof cartDrawer.showModal === 'function') {
+          cartDrawer.showModal();
+        } else {
+          cartDrawer.setAttribute('open', '');
+        }
+      }
+
+      if (openCartBtn) openCartBtn.addEventListener('click', openCart);
+      if (mobileOpenCartBtn) mobileOpenCartBtn.addEventListener('click', openCart);
+      if (cartCloseBtn && cartDrawer) {
+        cartCloseBtn.addEventListener('click', function () { cartDrawer.close(); });
+        cartDrawer.addEventListener('click', function (e) {
+          if (e.target === cartDrawer) cartDrawer.close();
+        });
+      }
+
+      if (cartDrawerItems) {
+        cartDrawerItems.addEventListener('click', function (e) {
+          const decBtn = e.target.closest('[data-cart-dec]');
+          const incBtn = e.target.closest('[data-cart-inc]');
+          const delBtn = e.target.closest('[data-cart-del]');
+
+          if (decBtn) {
+            const idx = Number(decBtn.getAttribute('data-cart-dec'));
+            if (cartState[idx].qty > 1) {
+              cartState[idx].qty -= 1;
+            } else {
+              cartState.splice(idx, 1);
+            }
+            renderCart();
+          } else if (incBtn) {
+            const idx = Number(incBtn.getAttribute('data-cart-inc'));
+            cartState[idx].qty += 1;
+            renderCart();
+          } else if (delBtn) {
+            const idx = Number(delBtn.getAttribute('data-cart-del'));
+            cartState.splice(idx, 1);
+            renderCart();
+          }
+        });
+      }
+
+      document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('article');
+          if (!card) return;
+          const trigger = card.querySelector('.product-image-trigger');
+          const priceEl = card.querySelector('header span');
+          const name = trigger ? (trigger.getAttribute('data-title') || '') : '';
+          const img = trigger ? (trigger.getAttribute('data-img') || '') : '';
+          const rawPrice = priceEl ? priceEl.textContent.replace(/[^\d]/g, '') : '0';
+          const price = Number(rawPrice) || 0;
+
+          const existing = cartState.find(function (it) { return it.name === name; });
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cartState.push({ name: name, price: price, img: img, qty: 1 });
+          }
+          renderCart();
+          openCart();
+        });
+      });
+
+      renderCart();
+    })();
+  </script>
+
+
+<script>
+(function(){
+  var t=document.getElementById('hero-track'); if(!t) return;
+  var n=t.children.length, i=0;
+  setInterval(function(){
+    i++;
+    if(i>=n){ i=0; t.style.transition='none'; t.style.transform='translateX(0)'; void t.offsetWidth; t.style.transition='transform .8s ease'; return; }
+    t.style.transform='translateX(-'+(i*100)+'%)';
+  },4000);
+})();
+</script>
+<script src="shop.js"></script>
+</body></html>
